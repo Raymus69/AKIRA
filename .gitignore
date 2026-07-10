@@ -1,0 +1,36 @@
+# ===== Entornos virtuales =====
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# ===== Variables de entorno / secretos =====
+.env
+*.local
+
+# ===== Modelos de IA (pesan GB, no van en git) =====
+**/models/*.gguf
+**/models/vosk-model*/
+*.bin
+*.gguf
+
+# ===== Docker =====
+docker-compose.override.yml
+
+# ===== IDEs =====
+.vscode/
+.idea/
+*.iml
+
+# ===== Sistema operativo =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Node (si el frontend usa npm en el futuro) =====
+node_modules/
