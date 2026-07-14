@@ -24,6 +24,12 @@ llm = Llama(
 )
 print("✅ Modelo cargado correctamente")
 
+SYSTEM_PROMPT = """Eres Akira, un asistente de IA directo y preciso.
+- Respondes siempre en español
+- Respuestas breves: 1-2 oraciones
+- Te diriges al usuario como "Señor"
+- Sin rodeos ni relleno innecesario"""
+
 
 class PromptRequest(BaseModel):
     prompt: str
@@ -39,13 +45,18 @@ def health():
 
 @app.post("/generate")
 def generate(request: PromptRequest):
-    """Genera una respuesta a partir de un prompt"""
-    response = llm(
-        request.prompt,
+    """Genera una respuesta a partir de un prompt, usando el formato de chat de Llama"""
+    # Usamos el formato de chat nativo de Llama 3.2 (mejor que texto plano)
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": request.prompt},
+    ]
+
+    response = llm.create_chat_completion(
+        messages=messages,
         max_tokens=request.max_tokens,
         temperature=request.temperature,
         stop=["Usuario:", "\n\n"],
-        echo=False,
     )
-    text = response["choices"][0]["text"].strip()
+    text = response["choices"][0]["message"]["content"].strip()
     return {"response": text}

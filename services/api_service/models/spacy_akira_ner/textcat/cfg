@@ -1,0 +1,22 @@
+{
+  "labels":[
+    "open_app",
+    "previous_song",
+    "next_song",
+    "open_youtube",
+    "ask_time",
+    "mute",
+    "web_search",
+    "turn_on_light",
+    "volume_up",
+    "smalltalk",
+    "turn_off_light",
+    "volume_down",
+    "play_music",
+    "chat",
+    "remind",
+    "pause_music"
+  ],
+  "threshold":0.0,
+  "positive_label":null
+}
