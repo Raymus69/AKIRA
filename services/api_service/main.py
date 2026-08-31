@@ -18,6 +18,7 @@ app = FastAPI(title="AKIRA - Servicio de API")
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://localhost:8001")
 
 MODEL_PATH = os.getenv("SPACY_MODEL_PATH", "/app/models/spacy_akira_ner")
+# MODEL_PATH = os.getenv("SPACY_MODEL_PATH", "/app/models/spacy_akira_ner")
 
 intent_recognizer = IntentRecognizer(model_path=MODEL_PATH)
 

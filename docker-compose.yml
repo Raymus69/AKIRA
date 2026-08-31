@@ -19,6 +19,8 @@ services:
       - ./services/api_service/models:/app/models
     environment:
       - AI_SERVICE_URL=http://ai_service:8001
+      - SPACY_MODEL_PATH=/app/models/spacy_akira_ner
+       # - SPACY_MODEL_PATH=/app/models/spacy_akira_ner_v2
     depends_on:
       - ai_service
     restart: unless-stopped

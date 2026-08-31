@@ -2,3 +2,5 @@ vosk
 sounddevice
 pyttsx3
 requests
+pycaw
+comtypes

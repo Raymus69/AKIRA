@@ -44,14 +44,47 @@ class WakeWordDetector:
                 return True
         return False
 
-    def remove_wake_word(self, text):
-        text_lower = text.lower()
+    def _find_wake_word_position(self, text_lower):
+        """
+        Encuentra la posición (índice) donde termina la wake word más
+        tardía encontrada en el texto. Si hay varias wake words o la
+        palabra aparece varias veces, usamos la ÚLTIMA aparición --
+        así, en una frase larga con ruido, nos quedamos con lo que
+        viene después de la mención más reciente de 'akira'.
+        """
+        best_end_position = -1
+
         for wake_word in self.wake_words:
-            if wake_word in text_lower:
-                text = text.replace(wake_word, "")
-                text = text.replace(wake_word.title(), "")
-                text = text.replace(wake_word.upper(), "")
-        return text.strip()
+            start = text_lower.rfind(wake_word)
+            if start != -1:
+                end = start + len(wake_word)
+                if end > best_end_position:
+                    best_end_position = end
+
+        return best_end_position
+
+    def remove_wake_word(self, text):
+        """
+        Extrae SOLO el texto que viene DESPUÉS de la wake word.
+        Todo lo que aparece ANTES de "akira" se descarta por completo,
+        ya que probablemente sea ruido de fondo, TV, o conversación
+        ajena que no iba dirigida al asistente.
+
+        Ejemplo:
+          "años hace quince akira enciende las luces"
+          -> se descarta "años hace quince", se conserva "enciende las luces"
+        """
+        text_lower = text.lower()
+        end_position = self._find_wake_word_position(text_lower)
+
+        if end_position == -1:
+            # No debería pasar si check_wake_word ya confirmó que existe,
+            # pero por seguridad devolvemos el texto completo sin tocar
+            return text.strip()
+
+        # Nos quedamos solo con lo que viene DESPUÉS de la wake word
+        remainder = text[end_position:].strip()
+        return remainder
 
     def wake_up(self):
         self.is_awake = True
