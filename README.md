@@ -106,3 +106,9 @@ AKIRA/
 - Los modelos `.gguf` (Llama) y de Vosk están excluidos de Git (`.gitignore`) por su peso — usa `download_models.ps1` para obtenerlos.
 - El modelo de intenciones (`spacy_akira_ner`) es propio y sí está versionado.
 - Para reentrenar el modelo de intenciones, reemplaza la carpeta `services/api_service/models/spacy_akira_ner/` y reconstruye `api_service`.
+
+## Videos de prueba
+- https://www.youtube.com/shorts/Ugjjx0xm4B4
+- https://youtube.com/shorts/RyVjBYFf8_I
+- https://youtube.com/shorts/hn8tKRYRgxY
+- https://youtu.be/D_bRv5W_bPA
